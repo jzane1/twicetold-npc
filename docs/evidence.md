@@ -10,13 +10,14 @@ claim. The operating contract is in [deployment](deployment.md).
 
 | Evidence | What it establishes | What it does not establish |
 | --- | --- | --- |
-| [Current backend record](evidence/backend-2026-10-22.json) | Revision/configuration, 394 Python checks, both HTTP demos, migration rerun, real DB outage/recovery and restore rehearsal | Live-provider quality, production capacity or a human-evaluated benchmark |
+| [October 26 cold installation](evidence/installation-2026-10-26.json) | Hash-locked dependencies and models, image digests, measured build/startup/resources, 411 Python checks, both demos and recovery/restore | A clean-clone or GitHub Actions run; Windows/macOS/ARM runtime validation; live-provider quality |
+| [October 22 backend record](evidence/backend-2026-10-22.json) | Revision/configuration, 394 Python checks, both HTTP demos, migration rerun, real DB outage/recovery and restore rehearsal | Live-provider quality, production capacity or a human-evaluated benchmark |
 | [Smoke evaluation](evidence/evaluation-2026-10-22.json) | Expected memory IDs under retrieval, correction, pins, age changes and context; fake providers, held-out case excluded | Semantic retrieval quality; fake prose/latency/cost are not real-model measurements |
 | [Restore record](evidence/restore-2026-10-22.json) | All 17 public tables compare identically after a custom-format dump/restore, including historical tellings, vectors, binding and receipts | Recovery objectives at production data sizes; empty reflection/compiler tables are not populated-feature coverage |
 | [October 19 real-provider walkthrough](verification/reference-real-2026-10-19.txt) | Successful observed/fresh/aged/pinned/cache/dialogue/correction lifecycle on revision `a4c2f02d2874e4e711803ffeaaeaecfb35183b8c` | A live recheck of later revisions or judged factual correctness |
 | [September 28 rehearsal examples](evidence/rehearsals-2026-09-28.json) | Unedited target-memory timelines from one accepted and one rejected real-model take, with source, gist spans, IDs and qualitative notes | A random sample, a success rate, or an exactly reproducible benchmark: original Git/embedding configuration was not captured |
 
-The clean run tested **`32f4dd156dfb4a186be470d02f723d4851726203`** with no working-tree changes.
+The October 22 clean-source run tested **`32f4dd156dfb4a186be470d02f723d4851726203`** with no working-tree changes.
 The smoke scenario checks passed 6/6; all 394 tests passed with zero skips. Preserved console output:
 [first-run demo](evidence/first-run-2026-10-22.txt),
 [application integration](evidence/application-2026-10-22.txt), and
@@ -24,7 +25,7 @@ The smoke scenario checks passed 6/6; all 394 tests passed with zero skips. Pres
 The filename date uses America/Los_Angeles; machine timestamps are UTC. Inspector URLs in the
 console transcripts belong to ephemeral containers; this verification project publishes no host port.
 
-The current record identifies the implementation commit tested; its companion evidence commit only
+The October 22 record identifies the implementation commit tested; its companion evidence commit only
 publishes the results. The full verification directory also retains the dependency resolution,
 image IDs, logs, pytest XML and demo dump. The committed JSON files are compact extracts; the
 database backup and full logs remain local/CI artifacts. See [verification](verification.md) for

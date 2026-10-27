@@ -3,6 +3,7 @@
 name: twicetold-demo-fake
 
 x-runtime: &runtime
+  platform: linux/amd64
   build: .
   image: twicetold-demo:local
   environment:
@@ -19,7 +20,8 @@ x-runtime: &runtime
 
 services:
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:pg16@sha256:1d533553fefe4f12e5d80c7b80622ba0c382abb5758856f52983d8789179f0fb
+    platform: linux/amd64
     environment:
       # Disposable local demo credentials; this database has no published port.
       POSTGRES_USER: demo

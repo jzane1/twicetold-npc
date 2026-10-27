@@ -47,7 +47,8 @@ This builds the API image, starts Postgres with pgvector, runs migrations 001 th
 one-shot `migrate` service, and starts the API, in dependency order. `docker compose ps` shows
 progress; the `api` service reports `healthy` after its pipelines warm and database/schema/embedding
 and worker readiness checks pass. The first build downloads large Python/NLP dependencies and
-model weights; allow several minutes and several GB of disk space. Later builds reuse cached
+model weights and can take tens of minutes; allow several GB of disk space plus temporary build
+storage. See [measured installation costs](installation.md). Later builds reuse cached
 layers. NLP assets are baked into the image, so runtime NLP needs no downloads.
 Then open [The Ledger](http://127.0.0.1:8000/ledger) or [the API docs](http://127.0.0.1:8000/docs). Both
 published ports, Postgres 5432 and the API 8000, bind `127.0.0.1` only.
@@ -197,14 +198,14 @@ python --version; docker --version; dotnet --version
 ## 1. Python dependencies
 
 ```powershell
-python -m pip install -r requirements.txt
+pwsh -File scripts\install-backend.ps1
 ```
 
-This includes the two spaCy models as direct wheel URLs. **Do not** use
-`python -m spacy download` — spaCy's downloader shells out to `uv` on this machine (uv is
-installed for the Postgres MCP) and fails outside a venv. `en_core_web_lg` is the write pass;
-`en_core_web_sm` is fastcoref's internal tokenizer and is required even though nothing calls it
-directly.
+The installer pins build tools, installs the complete hash-checked dependency lock, runs
+`pip check`, and prepares the pinned coreference snapshot. Both spaCy models are hash-checked
+wheel URLs; no separate spaCy download command is needed. `en_core_web_lg` is the write pass;
+`en_core_web_sm` is fastcoref's internal tokenizer. See [reproducible installation](installation.md)
+for supported platforms, exact inputs, resource measurements and the lock-update procedure.
 
 The API warms spaCy and fastcoref during startup, before readiness succeeds. The host REPL and
 some direct service tests load them on first use instead; those tests carry the `nlp` marker.

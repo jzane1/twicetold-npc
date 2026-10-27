@@ -9,6 +9,7 @@
 !data/lexicons/
 !ledger/index.html
 !requirements.txt
+!requirements-build.txt
 !LICENSE
 !NOTICE
 # Re-exclude caches inside the allowed trees (later patterns win).

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "kind": "cold_installation_and_keyless_backend_verification",
+  "local_date": "2026-10-26",
+  "timezone": "America/Los_Angeles",
+  "source": {
+    "base_revision": "5786fefb6eca7776ba575e04e69ec1aace6ae4bd",
+    "tested_working_tree": true,
+    "input_sha256": {
+      "Dockerfile": "28daea407fd1cd07f7aadb839171edd61c7558c8ebd0b8d54c265e57f7af275b",
+      "requirements.txt": "456a6730df5e34eb54c33324bd453aec7868f4052015ae4250009c537a3ec522",
+      "requirements-build.txt": "49cb07d9bf20b3fe86cd072dafe11618ff77ab32a474750375e9f88d5226b628",
+      "app/nlp-model.json": "94eff8f11ac6ba78c74b5057faa2fb66f955f8eda56e18515e324b404bc9a56d",
+      "compose.demo.yml": "98c97097d96ad82f5e86d12ab2ac65726f90c85af7df4cef6d743f209257bd41",
+      "compose.verify.yml": "78295072d1654b468063266422f88014fe874a3233ebb0f3f4694416b9117874"
+    },
+    "additional_tested_source_sha256": {
+      "app/nlp.py": "f225d63673655d30cc568528b4fa4e1c613c153befd574c451889d5b35f00f59",
+      "app/nlp_assets.py": "4f95a0929e0bb0e762f1285736a7a20e6efba452eea7b08caff198611a5731bd",
+      "app/installation.py": "f9585797374547add4173742fca6e32e631e808d5ddfa815eb0beb9563ce84ef",
+      "tests/test_installation.py": "1eee2e40eed70de064751e0574b45877583f38e41005ee627b4c6d428545090c",
+      "scripts/verify-backend.ps1": "8bbab3feaebf0d2833ab7085832c8f9b2fc3fc24ee513a33815ea50e9bf5316b"
+    }
+  },
+  "project": "twicetold-verify-bf79a03fc5ac43b8a48c0b4692464cdd",
+  "started_at": "2026-10-27T01:06:53.3026720+00:00",
+  "completed_at": "2026-10-27T01:30:00.0303420+00:00",
+  "reproduce": "pwsh -File scripts\\verify-backend.ps1 -ColdBuild",
+  "cold_build": true,
+  "passed": true,
+  "step_exit_codes": {
+    "build": 0,
+    "image": 0,
+    "image-size": 0,
+    "engine-resources": 0,
+    "dependencies": 0,
+    "dependency-check": 0,
+    "installation": 0,
+    "lint": 0,
+    "format": 0,
+    "startup": 0,
+    "database-image": 0,
+    "ready": 0,
+    "migration-rerun": 0,
+    "pytest": 0,
+    "first-run": 0,
+    "application": 0,
+    "resource-sample": 0,
+    "evaluation": 0,
+    "database-stop": 0,
+    "unavailable": 0,
+    "database-recovery": 0,
+    "api-recovery": 0,
+    "recovered": 0,
+    "quiesce": 0,
+    "backup": 0,
+    "backup-copy": 0,
+    "restore-create": 0,
+    "restore": 0,
+    "restore-check": 0
+  },
+  "step_seconds": {
+    "build": 949.105,
+    "image": 0.776,
+    "image-size": 0.557,
+    "engine-resources": 2.661,
+    "dependencies": 17.288,
+    "dependency-check": 6.207,
+    "installation": 5.733,
+    "lint": 2.892,
+    "format": 2.341,
+    "startup": 61.307,
+    "database-image": 1.064,
+    "ready": 9.978,
+    "migration-rerun": 3.192,
+    "pytest": 233.945,
+    "first-run": 6.733,
+    "application": 4.002,
+    "resource-sample": 1.476,
+    "evaluation": 30.974,
+    "database-stop": 1.429,
+    "unavailable": 8.096,
+    "database-recovery": 4.455,
+    "api-recovery": 4.714,
+    "recovered": 4.737,
+    "quiesce": 4.977,
+    "backup": 1.541,
+    "backup-copy": 1.1,
+    "restore-create": 1.705,
+    "restore": 1.327,
+    "restore-check": 4.699
+  },
+  "installation": {
+    "verified_packages": 97,
+    "python": "3.14.7",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "coreference_revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+    "verified_model_files": 7
+  },
+  "image": {
+    "bytes": 4226111098,
+    "os": "linux",
+    "architecture": "amd64",
+    "id": "sha256:9d49ed1bd001e026a001fe1810c67f5e9aa1d48550ccb823b3f39e097d7b8420"
+  },
+  "engine": {
+    "cpus": 12,
+    "memory_bytes": 8171175936,
+    "os": "linux",
+    "architecture": "x86_64"
+  },
+  "post_demo_resource_sample": [
+    {
+      "service": "api",
+      "memory": "1.081GiB / 7.61GiB",
+      "cpu": "1.20%",
+      "pids": "46"
+    },
+    {
+      "service": "db",
+      "memory": "113.1MiB / 7.61GiB",
+      "cpu": "16.03%",
+      "pids": "9"
+    }
+  ],
+  "pytest": {
+    "tests": "411",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "222.731"
+  },
+  "smoke": {
+    "passed": 6,
+    "failed": 0
+  },
+  "restore": {
+    "passed": true,
+    "tables": 17,
+    "all_rows_identical": true
+  },
+  "readiness": {
+    "ready": {
+      "expected_ready": true,
+      "live_status": 200,
+      "ready_status": 200,
+      "readiness": {
+        "status": "ready",
+        "checks": {
+          "database": "pass",
+          "workers": "pass"
+        }
+      },
+      "passed": true
+    },
+    "unavailable": {
+      "expected_ready": false,
+      "live_status": 200,
+      "ready_status": 503,
+      "readiness": {
+        "status": "not_ready",
+        "checks": {
+          "database": "fail",
+          "workers": "pass"
+        }
+      },
+      "passed": true
+    },
+    "recovered": {
+      "expected_ready": true,
+      "live_status": 200,
+      "ready_status": 200,
+      "readiness": {
+        "status": "ready",
+        "checks": {
+          "database": "pass",
+          "workers": "pass"
+        }
+      },
+      "passed": true
+    }
+  },
+  "windows": {
+    "focused_tests_passed": 17,
+    "package_artifact_availability_checked": 96,
+    "fresh_installation": "New Windows CI job; not executed locally or claimed passed before push.",
+    "focused_test_environment": "Existing host Python, not a fresh installation of the new lock."
+  },
+  "limitations": [
+    "Local working-tree verification based on the recorded commit; not a clean-clone or GitHub Actions run. Runtime lock/model/image inputs are hashed above.",
+    "No Docker dependency/model build-layer reuse; immutable base and database images were already present locally. Registry/proxy caches are outside this measurement.",
+    "Linux/amd64 CPU containers on Docker Desktop/WSL2. Native macOS/ARM and amd64 emulation on ARM were not tested.",
+    "Image size is logical uncompressed bytes. Resource sample is one post-demo observation, not peak RAM or a required minimum; build timing depends on network and local storage.",
+    "Fake providers only. No real-model quality, latency, cost or production capacity claim.",
+    "C# sources unchanged; their checks were not rerun in this installation task."
+  ],
+  "offline_nlp_startup": {
+    "passed": true,
+    "seconds": 48.194,
+    "network": "none",
+    "env_file_mounted": false
+  }
+}

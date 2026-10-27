@@ -10,7 +10,8 @@
 # Both published ports bind 127.0.0.1 only: treat the API like a database socket.
 services:
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:pg16@sha256:1d533553fefe4f12e5d80c7b80622ba0c382abb5758856f52983d8789179f0fb
+    platform: linux/amd64
     container_name: twicetold-pg
     restart: unless-stopped
     environment:
@@ -28,6 +29,7 @@ services:
       retries: 10
 
   migrate:
+    platform: linux/amd64
     build: .
     image: twicetold-api
     pull_policy: build
@@ -46,6 +48,7 @@ services:
       ]
 
   api:
+    platform: linux/amd64
     build: .
     image: twicetold-api
     pull_policy: build

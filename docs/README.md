@@ -13,6 +13,7 @@ you are ready to run a persistent private service. Commands in these guides use 
 | Connect your own application and dialogue model | [Python integration](python-integration.md) | A Docker-only example, an interactive client, and reusable HTTP code with only `httpx` as a client dependency |
 | Assess behavior and limitations | [Evidence](evidence.md) | Reproducible structural checks, dated real-model examples, and quality caveats |
 | Run a persistent backend or configure providers | [Setup](SETUP.md) | Ordinary Compose, host development, diagnostics, and safe provider changes |
+| Reproduce the installation | [Installation inputs](installation.md) | Hash-locked packages, pinned model assets, supported platforms, and cold-build verification |
 | Operate the service | [Deployment](deployment.md) | The single-process boundary, readiness, upgrades, and backup/restore |
 | Repeat the automated checks | [Verification](verification.md) | Isolated backend verification and separate C# contract checks |
 | Add memory to a Unity game | [Your first NPC](first-npc.md) | Provisioning, readiness, observations, dialogue, and scene boundaries |

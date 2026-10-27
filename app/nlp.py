@@ -129,9 +129,10 @@ def _tame_datasets_fingerprint() -> None:
 @lru_cache(maxsize=1)
 def _coref():
     from fastcoref import FCoref
+    from app.nlp_assets import coref_snapshot
 
     _tame_datasets_fingerprint()
-    return FCoref(device="cpu")
+    return FCoref(model_name_or_path=coref_snapshot(), device="cpu")
 
 
 @lru_cache(maxsize=1)
