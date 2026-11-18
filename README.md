@@ -7,6 +7,20 @@ As I've seen it, a large number of projects and products that pursue believable 
 
 Other components: compounding drift over many retellings, an LLM evaluator of quality, an immutable bi-temporal record underneath, only fetching new memories once given new information, etc.
 
+## Try it with a character
+
+From this checkout, with Docker Desktop running Linux containers, run the keyless demo in PowerShell.
+
+```powershell
+docker compose -f compose.demo.yml run --build --rm demo
+```
+
+The demo records an innkeeper’s observations, advances the clock seven days, recalls a memory twice, and corrects it. After `PASS first-run demo (fake)`, open the printed Ledger link to inspect the original observation, the reconstructed telling, and its correction. Fake providers produce deterministic text. Allow several GB for the first image build.
+
+- Follow the [demo walkthrough](docs/first-run.md) for expected output and shutdown commands.
+- To use your own dialogue model, start with the [standalone Python integration](docs/python-integration.md).
+- To add an NPC to a game, use the [Unity package installation instructions](unity/Packages/com.jacksonzane.twicetold-npc/README.md#install) and the [First NPC guide](docs/first-npc.md).
+
 ## Main components
 
 ### Reconstruction
@@ -84,7 +98,7 @@ flowchart TD
 
 **Reading.** A non-LLM gate uses novelty and uncovered entity mentions to decide whether new memories are needed. Retrieval combines pgvector HNSW and GIN-indexed lexical search, scoring candidates as relevance × recency × importance. Otherwise it reuses loaded memories. Reconstruction runs where needed, then dialogue streams from the identity and served memories. Replies include memory IDs and scores; dialogue prose is not automatically stored as an observation.
 
-### Run it
+### Start a persistent backend
 
 With Docker Desktop running, from a fresh clone in PowerShell:
 

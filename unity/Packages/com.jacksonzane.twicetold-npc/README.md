@@ -12,10 +12,11 @@ For an application that owns its dialogue model, use the
 
 ## Install
 
-- Package Manager, Install package from git URL (the `?path=` segment uses forward slashes):
+- For a local checkout of `v0.2.0-rc.1`, choose **Install package from disk** in Package Manager and select `unity/Packages/com.jacksonzane.twicetold-npc/package.json`. Use the backend from the same checkout.
+- Once the tag is available on GitHub, choose **Install package from git URL** and enter the versioned URL.
 
   ```
-  https://github.com/jzane1/twicetold-npc.git?path=unity/Packages/com.jacksonzane.twicetold-npc
+  https://github.com/jzane1/twicetold-npc.git?path=unity/Packages/com.jacksonzane.twicetold-npc#v0.2.0-rc.1
   ```
 
 - Or copy this folder into your project's `Packages` directory (an embedded
