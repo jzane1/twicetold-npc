@@ -26,13 +26,54 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and verify a fresh fake-provider stack
-        run: ./scripts/verify-backend.ps1
+        run: ./scripts/verify-backend.ps1 -ColdBuild
       - name: Upload test results and diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: backend-verification
           path: artifacts/verification/
+          if-no-files-found: warn
+          retention-days: 14
+
+  installation-windows:
+    name: Locked Windows Python installation
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.7'
+          architecture: x64
+      - name: Install and audit exact dependencies and models
+        env:
+          HF_HOME: ${{ runner.temp }}/twicetold-hf
+        run: |
+          New-Item -ItemType Directory -Path artifacts/installation-windows -Force | Out-Null
+          ./scripts/install-backend.ps1 *>&1 | Tee-Object -FilePath artifacts/installation-windows/install.log
+      - name: Warm NLP offline and run installation contracts
+        env:
+          HF_HOME: ${{ runner.temp }}/twicetold-hf
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+        run: |
+          python -c "from app.nlp import warm_pipelines; warm_pipelines(); print('PASS offline NLP startup')"
+          if ($LASTEXITCODE -ne 0) { throw 'Offline NLP startup failed.' }
+          python -m pytest tests/test_installation.py -q --junitxml=artifacts/installation-windows/pytest.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Installation contracts failed.' }
+      - name: Upload installation diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installation-windows
+          path: artifacts/installation-windows/
           if-no-files-found: warn
           retention-days: 14
 

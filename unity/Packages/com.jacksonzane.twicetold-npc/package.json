@@ -1,6 +1,6 @@
 {
   "name": "com.jacksonzane.twicetold-npc",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "displayName": "Twicetold NPC",
   "description": "Unity client for the twicetold-npc long-memory NPC service: an engine-agnostic C# core (NpcMemoryClient, NpcSession, wire models) plus a thin MonoBehaviour adapter. Provision an agent, observe gameplay, stream dialogue, correct the record, and close scenes against a self-hosted backend.",
   "unity": "2021.3",

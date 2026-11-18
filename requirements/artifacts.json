@@ -1,0 +1,18 @@
+[
+  {
+    "requirement": "en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl",
+    "sha256": "293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63"
+  },
+  {
+    "requirement": "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"
+  },
+  {
+    "requirement": "torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl ; sys_platform == \"linux\" and platform_machine == \"x86_64\"",
+    "sha256": "f152f41dc5dc462afe0de780e451ebb47ea8b4451f8f919f9537aa8e2cbe1d7e"
+  },
+  {
+    "requirement": "torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp314-cp314-win_amd64.whl ; sys_platform == \"win32\" and platform_machine == \"AMD64\"",
+    "sha256": "ca9b3c2c652587f7b26c86d30be3648f553bd07fb3cf9b3edb645e7eafe295a3"
+  }
+]

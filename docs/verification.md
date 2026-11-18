@@ -4,8 +4,10 @@
 
 The [GitHub Actions workflow](../.github/workflows/verify.yml) runs on pushes, pull requests and
 manual dispatch. It requires no repository secrets and makes no paid model calls. The backend
-job uses Ubuntu 24.04 and the repository's Dockerfile; independent C# jobs use Ubuntu 24.04 and
-Windows 2022 with .NET SDK 8.0.423. Actions are pinned to commit hashes and the workflow requests
+job uses Ubuntu 24.04 and the repository's Dockerfile. A Windows 2022 job installs the locked
+Python environment and NLP assets, then warms NLP offline and runs installation contracts.
+Independent C# jobs use Ubuntu 24.04 and Windows 2022 with .NET SDK 8.0.423.
+Actions are pinned to commit hashes and the workflow requests
 read-only repository access. See [GitHub's workflow reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 for the trigger and permissions semantics.
 
@@ -18,9 +20,12 @@ From the repository root:
 pwsh -File scripts\verify-backend.ps1
 ```
 
-This is the same script CI runs. It:
+CI runs this script with `-ColdBuild`, which disables Docker build-layer reuse and requests the
+pinned base image. Use the same flag locally to exercise downloads and installation from scratch.
+See [installation inputs and platform boundaries](installation.md). The script:
 
-1. Builds the actual service image, including its Python dependencies and NLP models.
+1. Builds the actual service image from hash-locked dependencies, pinned build tools and verified
+   model assets, then runs `pip check` and audits the installed versions/model files.
 2. Runs Ruff lint and formatting checks against the service, examples and tests.
 3. Creates a unique Compose project and a new Postgres/pgvector volume, applies every migration,
    and waits for the API. A second migration invocation must exit successfully with nothing pending.
@@ -53,8 +58,11 @@ including after a failed job. The script exits nonzero when a required step or c
 
 CI begins from a fresh checkout. Running locally checks your working files; use a fresh clone when
 you want the same clean-source guarantee. No prebuilt service image is published by this workflow.
-Dependencies are not a complete lockfile: the saved resolution and image ID identify what a given
-run tested, while future clean builds may resolve different transitive dependencies.
+The runtime and build-tool locks fix the Python dependency versions and downloaded artifacts;
+the model manifest and image digests fix the remaining downloaded inputs. `run.json` records
+their hashes and per-step durations. Image size, Docker CPU/RAM allocation and one post-demo
+resource sample are saved alongside the logs. These are reproducibility and observed-resource
+records, not a throughput claim or a guarantee of byte-identical image layers.
 
 ## Database tests cannot silently pass without Postgres
 

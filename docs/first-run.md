@@ -5,6 +5,8 @@
 From the repository root in PowerShell, with Docker Desktop running (Linux containers).
 No host Python, Unity, manual database setup, or downloaded scenario files are needed.
 Compose 2.24.4 or newer is required for the real-provider overlay (`docker compose version`).
+The image targets Linux/amd64. See [installation requirements and measurements](installation.md)
+for platform support and the first build's download, storage and startup costs.
 
 After the walkthrough, [connect your application](python-integration.md), use
 [the evidence bundle](evidence.md) to assess behavior, and follow [deployment](deployment.md)
