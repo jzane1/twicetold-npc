@@ -52,7 +52,8 @@ The client ships as an embedded Unity package at
 to select the client version that matches your backend. The First NPC sample mirrors this
 page and ships the `link.xml` that IL2CPP builds need. The package's `NpcMemoryNpc`
 (`Runtime\NpcMemoryNpc.cs`) is a thin adapter over the engine-agnostic `NpcMemory.Core` client.
-Drop it on the NPC's GameObject, set `baseUrl`,
+Drop it on the NPC's GameObject, set `baseUrl` to your backend
+(`http://127.0.0.1:8001` for the keyless demo or `http://127.0.0.1:8000` for the persistent backend),
 and either let it provision (`autoProvision` on, with a name and seed identity in the
 inspector) or attach it to a saved character (`autoProvision` off, `agentIdOverride` set).
 Then this is the whole integration:

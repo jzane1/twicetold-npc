@@ -25,6 +25,10 @@ For an application that owns its dialogue model, use the
 Newtonsoft.Json arrives automatically as the `com.unity.nuget.newtonsoft-json`
 dependency. Never add your own Newtonsoft DLL beside it.
 
+Set the adapter's `baseUrl` to the backend you started. The keyless demo uses
+`http://127.0.0.1:8001`, the real-provider demo uses `http://127.0.0.1:8002`,
+and the persistent backend uses the adapter default of `http://127.0.0.1:8000`.
+
 ## The four calls, in order
 
 1. Create the agent and keep the UUID: it is the character.
