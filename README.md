@@ -1,6 +1,22 @@
-## README
+# Twicetold
 
-Plainly put:
+A long-term memory backend for game characters, built with FastAPI, PostgreSQL/pgvector, and a Unity C# client.
+
+## Demo
+
+Henry and Joan watch the same fisherman leave a pouch of gold. Six simulated months later, Henry suspects a motive. Joan wonders whether the fisherman forgot it.
+
+*1:41 · Captioned*
+
+<!-- Twicetold demo video -->
+
+https://github.com/user-attachments/assets/12b128b2-e6cd-4bdc-9dee-9b3d8ee7bec5
+
+I wrote the shared event and the two backstories. Twicetold reconstructed the accounts. At 0:48 the Ledger shows the original observation, and at 0:57 it shows Henry's earlier telling.
+
+[Read the reconstruction code](app/reconstruction.py) · [Run the keyless innkeeper demo](#try-it-with-a-character)
+
+## Why I built it
 
 This project is a long-term memory backend that attaches onto NPC agents in simulated worlds such as video games. It builds on the well-trodden LLM + memory-database architecture by introducing new methods aimed at increasing believability through deliberately biased memories and tellings. It's primarily made from a PostgreSQL/pgvector database of memories + self-hosted FastAPI to communicate with LLM APIs + a Unity C# client. 
 As I've seen it, a large number of projects and products that pursue believable agents in narrative worlds, neglect design choices that would decrease objective truthfulness. Surely an honest goal, but one that omits aspects of making interactions believable, such as when many people witness the same event but tell it differently. 
